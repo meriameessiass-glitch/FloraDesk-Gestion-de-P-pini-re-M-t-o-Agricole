@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
+        <script type="module" src="ui.js" defer></script>
+        <script type="module" src="script.js" defer></script>
+        <script type="module" src="utile.js"></script>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    </head>
+    <body class="bg-green-50 font-['Nunito_Sans'] text-green-900 antialiased">
+        <header class="flex items-center justify-between gap-4 bg-green-700 px-4 py-3 text-white sm:px-6 sm:py-4 lg:px-8">
+            <div >
+                <img class="h-8 w-auto sm:h-10" src="img/Logo FloraDesk.png" alt="logo">
+            </div>
+            <button class="rounded-full bg-amber-300 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base"> + Ajouter une plante </button>
+        </header>
+        <main class="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 md:space-y-8 md:py-8 lg:px-8">
+        <section class="grid grid-cols-1 gap-5 lg:grid-cols-4">
+            <div class="flex flex-col gap-5 lg:col-span-3">
+                <div  class="rounded-3xl bg-white p-6 ring-2 ring-green-100">
+                    <h2 class="mb-3 text-2xl font-bold text-green-800">Bienvenue chez FloraDesk 🌿</h2>
+                    <p class="max-w-4xl text-sm leading-7 text-green-900 sm:text-base">
+                        Spécialisée dans la culture et la vente de plantes ornementales,
+                        aromatiques et fruitières, FloraDesk vous permet de suivre facilement
+                        votre inventaire, de contrôler les quantités disponibles et de gérer
+                        vos plantes au quotidien.
+                    </p>
+                </div>
+                <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <article class="rounded-3xl bg-green-700 p-4 text-white sm:p-5 lg:p-6">
+                    <h3 class="text-sm font-semibold text-green-100">Référence</h3>
+                    <span class="mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl">21</span>
+                </article>
+                <article class="rounded-3xl bg-amber-400 p-4 text-green-800 sm:p-5 lg:p-6">
+                    <h3 class="text-sm font-semibold">Quantité globale</h3>
+                    <span class="mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl">205</span>
+                </article>
+                <article class="rounded-3xl bg-white p-4 text-amber-800 sm:p-5 lg:p-6">
+                    <h3 class="text-sm font-semibold ">Valeur de Stocke</h3>
+                    <p class="mt-2 font-['Bricolage_Grotesque'] text-3xl font-extrabold md:text-3xl xl:text-4xl text-green-800"><span></span>DH</p>
+                </article>
+                </section>
+            </div>
+            <div class="rounded-3xl bg-white p-5 ring-2 ring-green-100 sm:p-6">
+                <div class="flex items-center justify-between gap-4">
+                    <h3>Météo de la Pépinière</h3>
+                    <img class="h-8 w-auto sm:h-10" src="img/meteo.png" alt="icone météo">
+                </div class="">
+                <label for="search">Ville</label>
+                <input class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none" type="text" id="search" value="" placeholder="Safi">
+                <article class="mt-4 flex items-center gap-4 rounded-2xl bg-green-50 p-4">
+                    <span>26 °C</span>
+                    <p>trés chaux</p>
+                    <div></div>
+                </article>
+            </div>
+        </section>
+        <section class="grid gap-6 lg:grid-cols-[320px_1fr]">
+            <aside class="h-fit rounded-3xl bg-white p-5 ring-2 ring-green-100 sm:p-6 lg:sticky lg:top-6">
+                <form id="plant-form" class="mt-4 space-y-3">
+                    <div>
+                        <label for="nom" class="text-sm font-semibold">Nom</label>
+                        <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
+                    </div>
+                    <div>
+                       <label for="catégories" class="text-sm font-semibold">Catégorie</label>
+                       <select name="catégorie" id="catégories" class="mt-1 w-full rounded-xl border-2 border-green-100 bg-green-50 px-3 py-2 focus:border-green-500 focus:outline-none">
+                         <option value="Aromatique">Aromatique</option>
+                         <option value="Plante d'intérieur">Plante d'intérieur</option>
+                         <option value="Arbre fruitier">Arbre fruitier</option>
+                         <option value="Succulente">Succulente</option>
+                         <option value="Plante ornementale">Plante ornementale</option>
+                       </select>
+                    </div>
+                    <div>
+                        <label for="nom" class="text-sm font-semibold">Exposition</label>
+                        <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="nom" class="text-sm font-semibold">Quantité</label>
+                            <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                            <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
+                        </div>
+                        <div>
+                            <label for="nom" class="text-sm font-semibold">Prix</label>
+                            <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                            <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="nom" class="text-sm font-semibold">URL de l'image de plante</label>
+                        <input type="url" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="rounded-full text-white bg-green-400 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Ajouter</button>
+                        <button class="rounded-full text-white bg-red-500 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Annullé</button>
+                    </div>
+                </form>
+            </aside>
+            <section>
+               <header class="flex flex-col sm:flex-row gap-3 rounded-3xl bg-white p-4 ring-2 ring-green-100 sm:flex-row sm:items-end">
+                <div class="w-full sm:w-44">
+                    <label for="searchplanet" class="text-sm font-semibold">Recherche</label>
+                    <input class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none" type="text" id="searchplanet" value="" placeholder="Yucca Gloriosa">
+                </div>
+                <div class="w-full sm:w-44">
+                    <label for="catégories" class="text-sm font-semibold">Catégorie</label>
+                    <select name="catégorie" id="catégories" class="mt-1 w-full rounded-xl border-2 border-green-100 bg-green-50 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                <div class="w-full sm:w-44">
+                    <label for="trie" class="text-sm font-semibold">Trier Par:</label>
+                    <select name="tri" id="trie" class="mt-1 w-full rounded-xl border-2 border-green-100 bg-green-50 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <option value="za"><Z-A>Z-A</Z-A></option>
+                        <option value="az">A-Z</option>
+                        <option value="prix décroissante">Prix décroissante</option>
+                        <option value="prixcroissante">Prix croissante</option>
+                        <option value="quantité">Quantité</option>
+                    </select>
+                </div>
+               </header>
+               <main class="cards mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="grid aspect-square grid-cols-2 grid-rows-[1fr_auto] gap-2 overflow-hidden rounded-2xl bg-white p-2 text-green-800">
+                   <div class="col-span-1 row-span-2 min-h-0 overflow-hidden">
+                    <img class="w-full h-full object-cover" src="img/istockphoto-1380361370-612x612.jpg" alt="image du plante">
+                   </div>
+                   <div class="flex flex-col gap-2 col-span-1 row-span-2">
+                     <h3 class="font-['Bricolage_Grotesque'] text-sm font-bold">Nom de planets</h3>
+                     <p class="text-sm italic text-amber-800">nom scientifique</p>
+                     <div><p  class="inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">catégories</p></div>
+                     <div class="flex flex-wrap gap-x-4 text-sm font-semibold">
+                       <p>exposition</p>
+                       <p>quantité</p>
+                     </div>
+                   </div>
+                  <div class="col-span-3 row-span-1 grid grid-cols-2 gap-2">
+                        <button class="rounded-xl text-white bg-amber-500 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Modifier</button>
+                        <button class="rounded-xl text-white bg-red-600 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Supprimé</button>
+                    </div>
+                </article>
+               </main>
+            </section>
+        </section>
+        </main>
+    </body>
+</html>
