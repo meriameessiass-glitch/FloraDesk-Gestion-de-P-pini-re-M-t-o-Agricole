@@ -4,9 +4,9 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>FloraDesk — Gestion de Pépinière & Météo Agricole</title>
-        <script type="module" src="ui.js" defer></script>
+        <script type="module" src="fetchs.js" defer></script>
         <script type="module" src="script.js" defer></script>
-        <script type="module" src="utile.js"></script>
+        <script type="module" src="utile.js" defer></script>
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     </head>
@@ -32,15 +32,15 @@
                 <section class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <article class="rounded-3xl bg-green-700 p-4 text-white sm:p-5 lg:p-6">
                     <h3 class="text-sm font-semibold text-green-100">Référence</h3>
-                    <span class="mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl">21</span>
+                    <span id="ref" class="mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl"></span>
                 </article>
                 <article class="rounded-3xl bg-amber-400 p-4 text-green-800 sm:p-5 lg:p-6">
                     <h3 class="text-sm font-semibold">Quantité globale</h3>
-                    <span class="mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl">205</span>
+                    <span id="quantTotale" class=" mt-2 font-['Bricolage_Grotesque'] text-4xl font-extrabold sm:text-3xl md:text-4xl xl:text-5xl"></span>
                 </article>
                 <article class="rounded-3xl bg-white p-4 text-amber-800 sm:p-5 lg:p-6">
                     <h3 class="text-sm font-semibold ">Valeur de Stocke</h3>
-                    <p class="mt-2 font-['Bricolage_Grotesque'] text-3xl font-extrabold md:text-3xl xl:text-4xl text-green-800"><span></span>DH</p>
+                    <p  class=" mt-2 font-['Bricolage_Grotesque'] text-3xl font-extrabold md:text-3xl xl:text-4xl text-green-800"><span id="prixtotale"></span> DH</p>
                 </article>
                 </section>
             </div>
@@ -67,6 +67,11 @@
                         <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
                     </div>
                     <div>
+                        <label for="nom" class="text-sm font-semibold">Nom Scientifique</label>
+                        <input type="text" name="nom" id="exp" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
+                    </div>
+                    <div>
                        <label for="catégories" class="text-sm font-semibold">Catégorie</label>
                        <select name="catégorie" id="catégories" class="mt-1 w-full rounded-xl border-2 border-green-100 bg-green-50 px-3 py-2 focus:border-green-500 focus:outline-none">
                          <option value="Aromatique">Aromatique</option>
@@ -78,28 +83,31 @@
                     </div>
                     <div>
                         <label for="nom" class="text-sm font-semibold">Exposition</label>
-                        <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <input type="text" name="nom" id="exp" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
                         <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
                     </div>
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="nom" class="text-sm font-semibold">Quantité</label>
-                            <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                            <input type="text" name="nom" id="quant" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
                             <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
                         </div>
                         <div>
                             <label for="nom" class="text-sm font-semibold">Prix</label>
-                            <input type="text" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                            <input type="text" name="nom" id="prix" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
                             <p class="mt-1 hidden text-sm text-red-600" id="mes-errnom"> Enter un champ valide </p>
                         </div>
                     </div>
                     <div>
                         <label for="nom" class="text-sm font-semibold">URL de l'image de plante</label>
-                        <input type="url" name="nom" id="nom" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
+                        <input type="url" name="image" id="url" class="mt-1 w-full rounded-xl border-2 border-green-100 px-3 py-2 focus:border-green-500 focus:outline-none">
                     </div>
                     <div class="grid grid-cols-2 gap-4">
-                        <button class="rounded-full text-white bg-green-400 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Ajouter</button>
+                        <button type="submit" class="rounded-full text-white bg-green-400 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Ajouter</button>
                         <button class="rounded-full text-white bg-red-500 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Annullé</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <p class="text-red-500 text-sm font-semibold" id="messerr"></p>
                     </div>
                 </form>
             </aside>
@@ -130,25 +138,7 @@
                     </select>
                 </div>
                </header>
-               <main class="cards mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <article class="grid aspect-square grid-cols-2 grid-rows-[1fr_auto] gap-2 overflow-hidden rounded-2xl bg-white p-2 text-green-800">
-                   <div class="col-span-1 row-span-2 min-h-0 overflow-hidden">
-                    <img class="w-full h-full object-cover" src="img/istockphoto-1380361370-612x612.jpg" alt="image du plante">
-                   </div>
-                   <div class="flex flex-col gap-2 col-span-1 row-span-2">
-                     <h3 class="font-['Bricolage_Grotesque'] text-sm font-bold">Nom de planets</h3>
-                     <p class="text-sm italic text-amber-800">nom scientifique</p>
-                     <div><p  class="inline-block rounded-full bg-green-100 px-3 py-1 text-sm font-semibold text-green-700">catégories</p></div>
-                     <div class="flex flex-wrap gap-x-4 text-sm font-semibold">
-                       <p>exposition</p>
-                       <p>quantité</p>
-                     </div>
-                   </div>
-                  <div class="col-span-3 row-span-1 grid grid-cols-2 gap-2">
-                        <button class="rounded-xl text-white bg-amber-500 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Modifier</button>
-                        <button class="rounded-xl text-white bg-red-600 px-4 py-2 text-sm font-['Bricolage_Grotesque'] font-bold text-green-900 transition hover:brightness-95 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:py-2.5 sm:text-base">Supprimé</button>
-                    </div>
-                </article>
+               <main class="main mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
                </main>
             </section>
         </section>
