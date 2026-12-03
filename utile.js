@@ -38,7 +38,22 @@ export function quantit(data){
 }
 export function TotalePrix(data){
     const quantity=data.reduce((total,pri)=>{
-        return total+pri.price
+        return total+pri.price*pri.quantity
     },0)
     return quantity
+} 
+export function filtrage(Name,Category,data){
+    if(!Name.trim() && Category !=='tous' ){
+        return data.filter((p)=>p.category.includes(Category) )
+    }else if(Category==='tous' && Name.trim()){
+        return data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()))
+    }else if(Category !=='tous' && Name.trim()){
+        return data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()) && p.category.includes(Category))  
+    }else{
+        return data
+    }
 }
+export function sort(value,data){
+    
+}
+
