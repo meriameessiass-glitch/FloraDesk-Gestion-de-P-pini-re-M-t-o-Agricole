@@ -42,18 +42,35 @@ export function TotalePrix(data){
     },0)
     return quantity
 } 
-export function filtrage(Name,Category,data){
-    if(!Name.trim() && Category !=='tous' ){
-        return data.filter((p)=>p.category.includes(Category) )
-    }else if(Category==='tous' && Name.trim()){
-        return data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()))
-    }else if(Category !=='tous' && Name.trim()){
-        return data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()) && p.category.includes(Category))  
-    }else{
-        return data
+export function sorPl(value,data){
+    const tabsort=[...data]
+    switch(value){
+        case "A-Z":
+            return tabsort.sort((a,b)=>a.name.localeCompare(b.name))
+        case "Z-A":
+            return tabsort.sort((a,b)=>b.name.localeCompare(a.name))
+        case "prixcroissante":
+            return tabsort.sort((a,b)=>a.price-b.price)
+        case "prix décroissante":
+            return tabsort.sort((a,b)=>b.price-a.price)
+        case "quantité":
+            return tabsort.sort((a,b)=>a.quantity-b.quantity)
+           
     }
 }
-export function sort(value,data){
-    
+export function filtrage(Name,Category,data,value){
+    let filtrer
+    if(!Name.trim() && Category !=='tous' ){
+        filtrer=data.filter((p)=>p.category.includes(Category) )
+        return sorPl(value,filtrer)
+    }else if(Category==='tous' && Name.trim()){
+        filtrer=data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()))
+        return sorPl(value,filtrer)
+    }else if(Category !=='tous' && Name.trim()){
+        filtrer=data.filter((p)=>p.name.trim().toLowerCase().includes(Name.trim().toLowerCase()) && p.category.includes(Category))  
+        return sorPl(value,filtrer)
+    }else{
+        return sorPl(value,data)
+    }
 }
 

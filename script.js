@@ -16,6 +16,7 @@ const recherche =document.querySelector('#Name')
 const FiltCategory =document.querySelector('#filtreCategorie')
 const Goform=document.querySelector('#Goform')
 const cont=document.querySelector('.cont')
+const tri=document.querySelector('#trie')
 
 Goform.addEventListener('click', ()=>{
     cont.classList.add('bg-green-200')
@@ -122,7 +123,7 @@ function affichage(data){
 }
 affichage(data)
 function filtrerPlantes() {
-    const filtre = filtrage(recherche.value, FiltCategory.value, data)
+    const filtre = filtrage(recherche.value, FiltCategory.value, data,tri.value)
 
     document.querySelector('.main').innerHTML = ''
 
@@ -132,6 +133,7 @@ function filtrerPlantes() {
 recherche.addEventListener('input', filtrerPlantes)
 
 FiltCategory.addEventListener('change', filtrerPlantes)
+tri.addEventListener('change',filtrerPlantes)
 
 formulaire.addEventListener('submit',(event)=>{
     message.textContent=''
