@@ -144,5 +144,20 @@
             </section>
         </section>
         </main>
+<div id="modalDelete"class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl">
+        <div class="flex items-center gap-3">
+            <div class="flex h-10 w-10 items-center justify-center rounded-full bg-red-100">
+                <span class="text-xl text-red-600">!</span>
+            </div>
+            <h2 class="text-lg font-bold text-gray-800">Confirmer la suppression</h2>
+        </div>
+        <p class="my-4 text-sm text-gray-600">Êtes-vous sûr de vouloir supprimer cette plante ? Cette action est irréversible.</p>
+        <div class="conteneur flex justify-end gap-3">
+            <button id="supNO"class="rounded-xl border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-100">Annuler</button>
+            <button id="supOK"class="rounded-xl bg-red-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-red-700">Supprimer</button>
+        </div>
+    </div>
+</div>
     </body>
 </html>

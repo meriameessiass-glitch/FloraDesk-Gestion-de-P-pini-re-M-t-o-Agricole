@@ -17,6 +17,8 @@ const FiltCategory =document.querySelector('#filtreCategorie')
 const Goform=document.querySelector('#Goform')
 const cont=document.querySelector('.cont')
 const tri=document.querySelector('#trie')
+const supOK=document.querySelector('#supOK')
+const supNO=document.querySelector('#supNO')
 
 Goform.addEventListener('click', ()=>{
     cont.classList.add('bg-green-200')
@@ -37,8 +39,9 @@ function statique(data){
 statique(data)
 
 let indexmodifier=null
+let idsup
 function affichage(data){
-    data.forEach((plant) => {
+    data.forEach((plant,index) => {
         const card=document.createElement('article')
         card.className="grid min-h-[280px] grid-cols-2 grid-rows-[1fr_auto] gap-2 overflow-hidden rounded-2xl bg-white p-3 text-gray-800"
 
@@ -106,10 +109,10 @@ function affichage(data){
         modifier.className="h-8 rounded-full bg-amber-500 px-4 text-sm font-bold text-white transition hover:brightness-95"
         const supprimer=document.createElement('button')
         supprimer.addEventListener('click',()=>{
-            const index = data.findIndex(p => p.id === plant.id);
-            data.splice(index,1)
-            card.remove()
-            statique(data)
+            idsup=plant.id
+            const supmodal=document.querySelector("#modalDelete")
+            supmodal.classList.remove('hidden')
+            supmodal.classList.add('flex')
         })
         supprimer.textContent="Supprimer"
         supprimer.className="h-8 rounded-full bg-red-500 px-4 text-sm font-bold text-white transition hover:brightness-95"
@@ -175,4 +178,25 @@ formulaire.addEventListener('submit',(event)=>{
     }
     }
 )
+const supmodal = document.querySelector("#modalDelete");
+
+
+supNO.addEventListener('click', () => {
+    supmodal.classList.add('hidden')
+    supmodal.classList.remove('flex')
+    idsup = null;
+});
+
+supOK.addEventListener('click', () => {
+    const index = data.findIndex(p => p.id === idsup)
+    if (index !== -1) {
+        data.splice(index, 1)
+    }
+    statique(data)
+    filtrerPlantes()
+    supmodal.classList.add('hidden')
+    supmodal.classList.remove('flex')
+    idsup = null;
+});
+
  
