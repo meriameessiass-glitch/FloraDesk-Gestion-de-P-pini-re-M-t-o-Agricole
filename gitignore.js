@@ -1,0 +1,1 @@
+const API_URL_VILLE="https://geocoding-api.open-meteo.com/v1/search?name=Agadir&count=1&language=fr&countryCode=MA"

@@ -19,6 +19,8 @@ const cont=document.querySelector('.cont')
 const tri=document.querySelector('#trie')
 const supOK=document.querySelector('#supOK')
 const supNO=document.querySelector('#supNO')
+const annuler=document.querySelector('#annuler')
+const ajouter=document.querySelector('#ajouter')
 
 Goform.addEventListener('click', ()=>{
     cont.classList.add('bg-green-200')
@@ -91,6 +93,7 @@ function affichage(data){
         divb.className= "col-span-2 row-span-1 grid grid-cols-2 gap-2"
         const modifier=document.createElement('button')
         modifier.addEventListener('click',()=>{
+            ajouter.textContent='Modifier'
              cont.classList.add('bg-green-200')
              setTimeout(() => {
              cont.classList.remove('bg-green-200')
@@ -154,6 +157,7 @@ formulaire.addEventListener('submit',(event)=>{
             data[indexmodifier].price=Number(prix.value)
             data[indexmodifier].image=url.value
             console.log(data[indexmodifier])
+            ajouter.textContent='Ajouter'
             indexmodifier=null
             statique(data)
             }else{
@@ -178,9 +182,12 @@ formulaire.addEventListener('submit',(event)=>{
     }
     }
 )
+annuler.addEventListener('click',()=>{
+    indexmodifier=null
+    ajouter.textContent='Ajouter'
+    formulaire.reset()
+})
 const supmodal = document.querySelector("#modalDelete");
-
-
 supNO.addEventListener('click', () => {
     supmodal.classList.add('hidden')
     supmodal.classList.remove('flex')

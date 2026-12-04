@@ -73,4 +73,19 @@ export function filtrage(Name,Category,data,value){
         return sorPl(value,data)
     }
 }
+export function Conseille(temperature,precipitation){
+    if (precipitation > 0) {
+    return "+Des précipitations sont enregistrées actuellement. Vérifiez l'humidité du sol avant d'arroser.";
+  }
+
+  if (temperature >= 35 ) {
+    return "+Temps chaud : surveillez l'humidité du sol. Si nécessaire, privilégiez un arrosage tôt le matin ou en soirée.";
+  }if(temperature<=10){
+    return "+Réduire l'arrosage, surveiller"
+  }if(temperature<=2){
+    return "+Protéger les plantes fragiles."
+  }
+  return "+Aucune précipitation enregistrée actuellement sur la température et la précipitation. Vérifiez l'humidité du sol avant d'arroser.";
+}
+
 
